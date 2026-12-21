@@ -127,3 +127,5 @@ These are listed on the original's product page as **Pro-only**, so they are not
 feature set that was reproduced: Forced Uninstall of already-removed programs, Quick/Multiple
 Uninstall, Remove Browser Extensions, Real-Time installation monitoring and logs, the Multi-level
 Backup Manager, and the portable USB edition.
+
+Unravel has since added its own **Forced uninstall** (1.2, for listed and unlisted programs) and an install tracker.

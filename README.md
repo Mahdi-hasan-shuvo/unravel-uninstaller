@@ -68,6 +68,7 @@ Unravel runs the uninstaller **and then finds what it missed**, tells you how su
 - **Three scan modes.** *Safe*, *Moderate* and *Advanced* control how deep the leftover search goes. Results appear as a registry tree and a file list.
 - **Post-uninstall verification.** After cleanup, Unravel checks everything again: whether Windows still lists the program, whether the install folder and its running processes are gone, whether every deleted key, value, file and folder is really gone, and a fresh re-scan (at least *Moderate*) for anything still findable. Each item is reported as *Removed*, *Still present*, *After restart* or *Kept*. If anything remains, **Scan again** takes you straight to it.
 - **Change, repair and forced MSI uninstall.** Run the installer's modify path, Windows Installer repair or forced removal, or remove a broken entry (with a backup).
+- **Forced uninstall.** Remove a program whose own uninstaller is missing or broken, even if Windows no longer lists it. Shared folders and folders of other installed programs are refused.
 - **Windows apps.** List and remove Microsoft Store (MSIX/AppX) apps with the same leftover scan.
 - **Hunter mode.** Drag a small target onto any window, desktop shortcut or taskbar button to uninstall that program, stop it from starting with Windows, end it or open its folder.
 
@@ -229,6 +230,17 @@ flowchart TB
 </details>
 
 <details>
+<summary><b>Remove a program that won't uninstall</b></summary>
+
+Use this only when the program's own uninstaller is missing or doesn't work.
+
+1. In **Programs**, select the program and press **Forced uninstall**. If it isn't in the list, press the button anyway and type its name.
+2. For a program that isn't listed, add its folder and publisher if you know them. They help find more.
+3. Choose a scan mode, review what was found and delete it. Previews, backups and blocked system items work as in a normal uninstall.
+
+</details>
+
+<details>
 <summary><b>Track an installation for a perfect uninstall later</b></summary>
 
 1. Open **Install tracker** and press **1. Take snapshot before installing**, or use **Run an installer and wait…** to do it all in one go.
@@ -311,7 +323,7 @@ git clone https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller.git
 cd unravel-uninstaller
 dotnet build Unravel.sln
 dotnet run --project src/Unravel.App                  # start the app
-dotnet test tests/Unravel.Tests                       # 278 automated tests
+dotnet test tests/Unravel.Tests                       # 304 automated tests
 dotnet publish src/Unravel.App -c Release -o publish  # framework-dependent build
 ```
 
@@ -350,13 +362,13 @@ unravel-uninstaller/
 | Windows integration | Registry, Win32 P/Invoke (`NtQuerySystemInformation`, PDH, `WinVerifyTrust`, `SHFileOperation`), WinRT `PackageManager`, WMI restore points, Task Scheduler COM, UI Automation |
 | Data | System.Text.Json settings, Microsoft.Data.Sqlite for browser databases, compressed binary snapshots |
 | Package management | `winget.exe`, with a language-independent output parser |
-| Testing | xUnit (278 tests) and end-to-end UI Automation scripts, including a real Windows Installer package |
+| Testing | xUnit (304 tests) and end-to-end UI Automation scripts, including a real Windows Installer package |
 
 ---
 
 ## ✅ Quality & testing
 
-- **278 automated tests, 0 failing.** They cover the inventory, leftover scanner, safety engine, tracker, WinGet parser, monitor, performance, cleaners, secure delete and more. Every registry test runs in a sandbox key and every file test in a temp folder.
+- **304 automated tests, 0 failing.** They cover the inventory, leftover scanner, safety engine, tracker, WinGet parser, monitor, performance, cleaners, secure delete and more. Every registry test runs in a sandbox key and every file test in a temp folder.
 - **End-to-end UI tests** drive the real app through Windows UI Automation. They cover full uninstalls in all three modes, the install tracker with undo, Hunter mode, WinGet install and uninstall, and live-monitor alerts.
 - **Checked against Windows.** The program list matches Windows' own *Programs and Features* (0 missing), and startup states match Task Manager.
 - **Zero compiler warnings** in Release builds.
@@ -387,14 +399,15 @@ Found a safety or security issue? Please report it privately; see [SECURITY.md](
 - [x] WinGet integration, performance insights, live monitor, duplicate and orphan finder
 - [x] Post-uninstall verification, 3× faster install snapshots, responsive layout
 - [x] 1.2: per-user MSI detection, correct MSI uninstall (`/X`), exit codes, WinGet and leftover-detection fixes, the `ms-gamingoverlay` link check ([details](docs/BUGFIXES-1.2.md))
-- [ ] Code-signed releases
-- [ ] Publish to WinGet, Scoop and Chocolatey
-- [ ] Translations (the interface is English-only today)
-- [ ] Built-in update check
+- [ ] [Code-signed releases](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/4)
+- [ ] [Publish to WinGet, Scoop and Chocolatey](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/7)
+- [ ] [Translations](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/6) (the interface is English-only today)
+- [ ] [Optional update check](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/8)
 - [x] Continuous integration and release builds with GitHub Actions
-- [ ] Batch uninstall
-- [ ] Forced uninstall for programs whose uninstaller is missing or broken
-- [ ] Tracker snapshots of the Windows folder (drivers that installers copy into `System32`)
+- [x] Forced uninstall for programs whose uninstaller is missing or broken
+- [ ] [Batch uninstall](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/3)
+- [ ] [Testing on Windows 10](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/5)
+- [ ] [Tracker snapshots of the Windows folder](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/9) (drivers that installers copy into `System32`)
 
 Have an idea? [Open a feature request](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/new?template=feature_request.yml).
 

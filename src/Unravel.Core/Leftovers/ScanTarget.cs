@@ -26,15 +26,7 @@ public sealed class ScanTarget
     public static ScanTarget FromProgram(InstalledProgram p, Tracking.InstallLog? installLog = null)
     {
         var folder = p.ResolvedInstallFolder;
-        var exes = new List<string>();
-        if (folder is not null && Directory.Exists(folder) && !IsBroadFolder(folder))
-        {
-            try
-            {
-                exes.AddRange(Directory.EnumerateFiles(folder, "*.exe", new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, MaxRecursionDepth = 4 }).Take(400));
-            }
-            catch { }
-        }
+        var exes = FindExecutables(folder);
         var icon = CommandLine.ParseIconPath(p.DisplayIcon).Path;
         if (icon.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && Path.IsPathRooted(icon) && !exes.Contains(icon, StringComparer.OrdinalIgnoreCase)) exes.Add(icon);
         return new ScanTarget
@@ -49,6 +41,24 @@ public sealed class ScanTarget
             TrackedChanges = installLog?.Changes ?? [],
             TrackedLogName = installLog is null ? null : $"install log of {installLog.Started:d}",
         };
+    }
+
+    /// <summary>A program Windows no longer lists, described by the user. Use <see cref="ForcedUninstall.Resolve"/>, which checks the folder first.</summary>
+    internal static ScanTarget ForUnlisted(string name, string? folder, string? publisher) =>
+        new() { DisplayName = name, Publisher = publisher, InstallFolder = folder, Executables = FindExecutables(folder) };
+
+    private static List<string> FindExecutables(string? folder)
+    {
+        var exes = new List<string>();
+        if (folder is not null && Directory.Exists(folder) && !IsBroadFolder(folder))
+        {
+            try
+            {
+                exes.AddRange(Directory.EnumerateFiles(folder, "*.exe", new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, MaxRecursionDepth = 4 }).Take(400));
+            }
+            catch { }
+        }
+        return exes;
     }
 
     internal static bool IsBroadFolder(string folder)

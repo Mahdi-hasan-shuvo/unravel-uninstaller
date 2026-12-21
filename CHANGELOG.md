@@ -8,6 +8,7 @@ Fixes for programs that were missing, uninstalls that didn't uninstall, and left
 It also includes everything listed under 1.1.0, which had no download of its own.
 
 ### Added
+- **Forced uninstall** for programs whose own uninstaller is missing or broken, including programs Windows no longer lists ([#2](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/2)).
 - Leftover scans find **scheduled tasks** a program left behind. Each one is exported to XML before it is deleted.
 - The *Windows apps* page explains the "You'll need a new app to open this ms-gamingoverlay link" prompt and offers ways to stop it.
 - A warning before removing a Windows app that handles `ms-*` links.

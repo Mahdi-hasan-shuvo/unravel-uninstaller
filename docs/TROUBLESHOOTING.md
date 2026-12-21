@@ -32,11 +32,13 @@ lists the program, Unravel pre-selects nothing. Useful next steps:
 - *Another installation is running*: wait for it to finish, or restart Windows.
 - *Needs administrator rights*: use **Restart as administrator**.
 - A broken Windows Installer program: try **Repair** first, then uninstall. **Forced MSI uninstall** is in its right-click menu when it applies.
+- The uninstaller is missing or always fails: select the program and use **Forced uninstall**.
 - An entry for a program that is already gone: right-click it and choose **Remove entry**. It is backed up first.
 
 ## A program isn't in the list
 
 Unravel lists what is registered with Windows. A portable app that was only unzipped has nothing to list: delete its folder.
+If an installed program disappeared from the list but its files are still there, use **Forced uninstall** and type its name.
 Components and updates are hidden by default; you can show them under **Settings › Uninstaller**.
 
 ## No restore point was created

@@ -60,9 +60,9 @@
         <Grid Margin="24,18,24,16">
             <!-- Step 1: built-in uninstaller -->
             <DockPanel x:Name="StepUninstall">
-                <TextBlock DockPanel.Dock="Top" Text="Running the program's own uninstaller" Style="{StaticResource SectionTitle}" FontSize="16"/>
+                <TextBlock x:Name="UninstallHeading" DockPanel.Dock="Top" Text="Running the program's own uninstaller" Style="{StaticResource SectionTitle}" FontSize="16"/>
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Muted}" Margin="0,0,0,12"
-                           Text="Follow the uninstaller's instructions. It may open behind this window – use Alt+Tab if you don't see it. When it is done, choose how thoroughly to look for leftovers."/>
+                           x:Name="UninstallHint" Text="Follow the uninstaller's instructions. It may open behind this window – use Alt+Tab if you don't see it. When it is done, choose how thoroughly to look for leftovers."/>
                 <Border x:Name="WaitCard" DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="0,12,0,0" Visibility="Collapsed">
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="The uninstaller has finished" Click="SkipWait_Click"/>

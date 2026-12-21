@@ -42,7 +42,12 @@ public partial class UninstallWizard : Window
         InitializeComponent();
         ThemeManager.ApplyChrome(this);
         _job = job;
-        Title = $"Uninstall {job.DisplayName}";
+        Title = $"{(job.SkipUninstaller ? "Forced uninstall" : "Uninstall")} {job.DisplayName}";
+        if (job.SkipUninstaller)
+        {
+            UninstallHeading.Text = "Removing the program without its own uninstaller";
+            UninstallHint.Text = "Choose how thoroughly to look for the program's files and registry entries. Review the results carefully: nothing is deleted until you confirm it.";
+        }
         ProgramName.Text = job.DisplayName;
         ProgramPublisher.Text = job.Publisher ?? "";
         ProgramIcon.Source = job.IconFile is not null ? IconCache.FromFile(job.IconFile) : IconCache.FromIconLocation(job.IconLocation);
@@ -112,6 +117,16 @@ public partial class UninstallWizard : Window
                 }
                 else Log("Running processes were left open; some files may not be removable.", "warn");
             }
+        }
+
+        if (_job.SkipUninstaller)
+        {
+            Log("Skipped the program's own uninstaller.");
+            ActivityLog.Write(LogLevel.Action, "Uninstaller", $"Forced uninstall of {_job.DisplayName}: skipped its own uninstaller");
+            ListMayHaveChanged = _uninstallPhaseDone = true;
+            ModeCard.Visibility = Visibility.Visible;
+            ShowStep(Step.Uninstall);
+            return;
         }
 
         Log(_job.IsWindowsApp ? "Removing the app with Windows…" : "Starting the program's built-in uninstaller…", "busy");
@@ -204,7 +219,8 @@ public partial class UninstallWizard : Window
             ShowStep(Step.Uninstall);
             return;
         }
-        if (await IsStillInstalledAsync())
+        // In a forced uninstall the registration is itself one of the leftovers.
+        if (!_job.SkipUninstaller && await IsStillInstalledAsync())
         {
             _result.MarkProgramStillInstalled();
             Ui.Info("The program is still installed", $"Windows still lists {_job.DisplayName} as installed, so what the scan found is probably the working program, not leftovers. Nothing has been selected and every item is rated Low.");

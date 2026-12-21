@@ -257,6 +257,18 @@ public partial class ProgramsPage : UserControl, IPage
     private void Uninstall_Click(object sender, RoutedEventArgs e) => StartUninstall(UninstallCommandKind.Standard);
     private void ForcedMsi_Click(object sender, RoutedEventArgs e) => StartUninstall(UninstallCommandKind.ForcedMsi);
 
+    private void Forced_Click(object sender, RoutedEventArgs e)
+    {
+        // Everything registered, not just what the list shows, so a hidden component's folder is protected too.
+        var programs = new ProgramInventory().Load(new InventoryOptions { IncludeSystemComponents = true, IncludeUpdates = true });
+        var selected = Selected?.Program is { } s ? programs.FirstOrDefault(p => p.RegistryKey.SameKeyAs(s.RegistryKey)) : null;
+        var dialog = new ForcedUninstallDialog(programs, selected) { Owner = Window.GetWindow(this) };
+        if (dialog.ShowDialog() != true) return;
+        var wizard = new UninstallWizard(UninstallJob.ForForced(dialog.Request!, programs)) { Owner = Window.GetWindow(this) };
+        wizard.ShowDialog();
+        if (wizard.ListMayHaveChanged) _ = LoadAsync();
+    }
+
     private void StartUninstall(UninstallCommandKind kind)
     {
         if (Selected?.Program is not { } p) return;
