@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unravel: free open-source uninstaller for Windows 10 and 11</title>
+<meta name="description" content="Uninstall Windows programs completely. Unravel finds leftover files and registry entries, shows how sure it is about each one, and backs up before deleting.">
+<link rel="canonical" href="https://mahdi-hasan-shuvo.github.io/unravel-uninstaller/">
+<link rel="icon" type="image/png" href="media/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unravel">
+<meta property="og:title" content="Unravel: free open-source uninstaller for Windows">
+<meta property="og:description" content="Removes programs and the files and registry entries they leave behind, with a preview and a backup.">
+<meta property="og:url" content="https://mahdi-hasan-shuvo.github.io/unravel-uninstaller/">
+<meta property="og:image" content="https://mahdi-hasan-shuvo.github.io/unravel-uninstaller/media/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Unravel showing leftover registry items with confidence badges">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Unravel",
+  "description": "Free, open-source uninstaller for Windows that finds and removes leftover files and registry entries.",
+  "url": "https://mahdi-hasan-shuvo.github.io/unravel-uninstaller/",
+  "image": "https://mahdi-hasan-shuvo.github.io/unravel-uninstaller/media/social-preview.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10 version 2004 or later, Windows 11",
+  "downloadUrl": "https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases/latest",
+  "license": "https://opensource.org/license/mit",
+  "sameAs": "https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Mahdi Hasan Shuvo", "url": "https://mahdi-hasan-shuvo.github.io/" }
+}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#16181f,#eceef4);--soft:light-dark(#555b6b,#a9afbf);--line:light-dark(#dcdfe8,#2c303b);--tint:light-dark(#e3f4f1,#12302f);--link:light-dark(#4338ca,#a5a8ff);--brand:#4338ca}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4vw,46px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:.6em}
+h3{font-size:19px;margin-bottom:.3em}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #2dd4bf;outline-offset:3px}
+img,video{display:block;max-width:100%;height:auto;border-radius:10px}
+.band{padding-block:clamp(44px,6vw,84px)}
+.in{max-width:1180px;margin:auto;padding-inline:20px}
+header{background:var(--brand);color:#fff}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding-block:14px}
+nav a{color:#fff;text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center;padding-block:clamp(28px,5vw,72px)}
+.hero p{font-size:19px;margin-block:20px 26px}
+.hero small{display:block;margin-top:16px;font-size:15px;color:#dcdcff}
+.hero video{width:100%;box-shadow:0 18px 50px #0006}
+.btn{display:inline-block;background:#fff;color:#2e2796;font-weight:650;padding:13px 24px;border-radius:8px;text-decoration:none}
+.btn:hover{background:#d5f5ef}
+.tint{background:var(--tint)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);align-items:center}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 44px}
+.list p{color:var(--soft);margin:0}
+dl{margin:0}dt{font-weight:650}dd{margin:0 0 16px;color:var(--soft)}
+ol{padding-left:1.3em;margin:0}li{margin-bottom:.7em}
+details{border-top:1px solid var(--line);padding-block:4px}
+summary{cursor:pointer;font-weight:600;padding-block:14px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:600px){nav a[href^="#"]:not(.logo){display:none}}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}.list{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:821px) and (max-width:1020px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <nav aria-label="Main">
+      <a class="logo" href="#top"><img src="media/logo.png" width="34" height="34" alt="">Unravel</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">Questions</a>
+      <a href="https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller">GitHub</a>
+    </nav>
+    <div class="hero" id="top">
+      <div>
+        <h1>Uninstall Windows programs without the leftovers</h1>
+        <p>Unravel runs a program's own uninstaller, then finds the files and registry entries it left behind. You review the list before anything is deleted.</p>
+        <a class="btn" href="https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases/latest">Download for Windows</a>
+        <small>Free and open source (MIT). Windows 10 version 2004 or later and Windows 11, x64. One exe, nothing to install.</small>
+      </div>
+      <video controls muted playsinline preload="none" poster="media/screenshots/wizard-registry.png" width="884" height="672" aria-label="Recording: Unravel uninstalls a demo program, lists its leftovers and removes them">
+        <source src="media/unravel-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="how"><div class="in two">
+  <div>
+    <h2>You see why each item is on the list</h2>
+    <dl>
+      <dt>High, Medium or Low confidence</dt>
+      <dd>Every leftover is rated by how clearly it belongs to the program. Low-confidence items are never ticked for you.</dd>
+      <dt>System items are blocked</dt>
+      <dd>Windows folders, core services and boot drivers can't be selected, even by mistake.</dd>
+      <dt>Backed up first</dt>
+      <dd>Registry entries are saved to a .reg file. Files go to the Recycle Bin or a quarantine you can restore from.</dd>
+      <dt>Checked afterwards</dt>
+      <dd>Unravel looks up every deleted item again, then tells you what is gone and what is still there.</dd>
+    </dl>
+  </div>
+  <img src="media/screenshots/deletion-preview.png" width="744" height="552" loading="lazy" alt="Deletion preview listing leftover items grouped by confidence">
+</div></section>
+
+<section class="band tint"><div class="in two">
+  <img src="media/screenshots/programs-selected.png" width="1264" height="812" loading="lazy" alt="Unravel's program list with one program selected and its details beside it">
+  <div>
+    <h2>How to remove a program completely</h2>
+    <ol>
+      <li>Open <b>Programs</b>, select the program and press <b>Uninstall</b>.</li>
+      <li>Finish the program's own uninstaller.</li>
+      <li>Choose a <b>Safe</b>, <b>Moderate</b> or <b>Advanced</b> scan. Moderate suits most programs.</li>
+      <li>Press <b>Select recommended</b>, check the preview and confirm.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="features"><div class="in">
+  <h2>What else is in it</h2>
+  <div class="list">
+    <div><h3>Install tracker</h3><p>Take a snapshot before and after an install to see what was added, then remove exactly that. Cleanups can be undone.</p></div>
+    <div><h3>Microsoft Store apps</h3><p>Remove Store apps with the same leftover scan. Apps Windows needs are protected.</p></div>
+    <div><h3>WinGet</h3><p>Search, install, update and reinstall packages, or move your app list to a new PC.</p></div>
+    <div><h3>Startup and performance</h3><p>See what slows sign-in, switch it off, and measure the difference before and after.</p></div>
+    <div><h3>Duplicate and orphan files</h3><p>Match duplicates by content, never by name. One copy of each file is always kept.</p></div>
+    <div><h3>Live monitor</h3><p>Watch CPU, memory and disk per process, with alerts for unusual behaviour.</p></div>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <h2>Is Unravel the right uninstaller for you?</h2>
+  <p><b>Choose Unravel</b> to remove programs one at a time and see what is deleted and why, in one app that also covers install tracking, WinGet and startup.</p>
+  <p><b>Choose <a href="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a></b> to remove many programs at once. It is mature, open source and built for that job. Unravel has no batch uninstall yet.</p>
+  <p>Unravel is in English only, isn't code-signed yet, and has been tested on Windows 11 but not on a real Windows 10 installation.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+  <h2>Questions</h2>
+  <details><summary>Is it safe to delete leftover registry entries?</summary><p>Any registry change carries some risk, so by default Unravel exports each entry before deleting it, and deletes nothing if that backup fails. If you're unsure, use Select recommended and leave the rest.</p></details>
+  <details><summary>Why does SmartScreen warn about the download?</summary><p>The exe isn't code-signed yet. Compare its SHA-256 with the one on the release page, then choose More info and Run anyway. You can also build it from source.</p></details>
+  <details><summary>Does it collect any data?</summary><p>No. There is no telemetry, account or advertising, and the app has no network code of its own. Only WinGet and the search links go online.</p></details>
+  <details><summary>Does it need administrator rights?</summary><p>Not to start. You need them to remove leftovers that belong to all users, create restore points or change services.</p></details>
+  <details><summary>Is it related to Revo Uninstaller?</summary><p>No. Unravel is an independent alternative with its own code, and is not affiliated with VS Revo Group.</p></details>
+</div></section>
+</main>
+
+<footer><div class="in band">
+  <p><a href="https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller#readme">Documentation</a> · <a href="https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/docs/TROUBLESHOOTING.md">Troubleshooting</a> · <a href="https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues">Report a problem</a></p>
+  <p>Made by <a href="https://mahdi-hasan-shuvo.github.io/">Mahdi Hasan Shuvo</a>. Revo Uninstaller is a trademark of VS Revo Group Ltd. Windows is a trademark of Microsoft Corporation.</p>
+</div></footer>
+</body>
+</html>

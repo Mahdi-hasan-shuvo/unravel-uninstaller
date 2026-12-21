@@ -1,0 +1,21 @@
+# Unravel
+
+> Unravel is a free, open-source (MIT) uninstaller for Windows 10 (2004+) and Windows 11, x64. It runs a program's own uninstaller, then finds the leftover files, registry entries, services, scheduled tasks and startup entries, rates each one High, Medium or Low confidence, and removes only what the user confirms, with backups.
+
+Facts:
+- No account, ads or telemetry. The app has no network code of its own; only WinGet operations and "Search online" links go online.
+- Single portable exe. No .NET installation needed. Not code-signed yet, so SmartScreen may warn.
+- Also includes an install tracker with undo, a WinGet front end, startup and performance insights, a live process monitor, and duplicate and orphan file finders.
+- Uninstalls one program at a time. It has no batch uninstall; Bulk Crap Uninstaller is a better fit for that.
+- English only. Tested on Windows 11; not yet tested on a real Windows 10 installation.
+- Independent project by Mahdi Hasan Shuvo. Not affiliated with VS Revo Group or Revo Uninstaller.
+
+## Docs
+- [README](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/README.md): features, usage, settings and FAQ
+- [Troubleshooting](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/docs/TROUBLESHOOTING.md)
+- [Changelog](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/CHANGELOG.md)
+- [Feature parity with Revo Uninstaller Free](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/docs/FEATURE_PARITY.md)
+- [Test report](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/docs/TEST_REPORT.md)
+
+## Download
+- [Latest release](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases/latest)

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Safety or security problem
+    url: https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/security/advisories/new
+    about: Unravel deleted or pre-selected something it should not have? Report it privately here.
+  - name: Troubleshooting guide
+    url: https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/docs/TROUBLESHOOTING.md
+    about: SmartScreen, administrator rights, WinGet errors and undoing a cleanup.
