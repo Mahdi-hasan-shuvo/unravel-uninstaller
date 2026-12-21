@@ -23,6 +23,25 @@ public sealed class UninstallJob
     /// <summary>Starts the uninstaller and completes when it (and any child processes) exit.</summary>
     public required Func<IProgress<string>, CancellationToken, Task<UninstallerResult>> RunUninstaller { get; init; }
     public bool IsWindowsApp { get; init; }
+    /// <summary>Forced uninstall: the program's own uninstaller is missing or broken, so the wizard goes straight to the leftover scan.</summary>
+    public bool SkipUninstaller { get; init; }
+
+    public static UninstallJob ForForced(ForcedUninstallRequest request, IReadOnlyCollection<InstalledProgram> programs)
+    {
+        var p = request.Program;
+        var target = p is not null ? ScanTarget.FromProgram(p, SafeFindLog(p)) : request.Target ?? throw new ArgumentException(request.Error, nameof(request));
+        return new UninstallJob
+        {
+            DisplayName = target.DisplayName,
+            Publisher = target.Publisher,
+            IconLocation = p?.DisplayIcon ?? target.Executables.FirstOrDefault(),
+            Target = target,
+            OtherPrograms = programs.Where(x => x != p).Select(x => (x.DisplayName, x.ResolvedInstallFolder ?? "")).ToList(),
+            StillInstalled = () => p is not null && ProgramActions.StillInstalled(p),
+            SkipUninstaller = true,
+            RunUninstaller = (_, _) => Task.FromResult(new UninstallerResult(UninstallerOutcome.Finished)),
+        };
+    }
 
     public static UninstallJob ForProgram(InstalledProgram p, UninstallCommandKind kind, List<(string, string)> others) => new()
     {

@@ -5,6 +5,16 @@
 **Rights:** tests ran as a standard user (not elevated). The original Revo Uninstaller 2.6.8 was open,
 elevated, on the same desktop.
 
+## Forced uninstall (21 December 2026)
+
+| Check | Result |
+|---|---|
+| Automated tests | 26 new tests (304 in total, 0 failed): shared, Windows and other programs' folders are refused; it never guesses between two versions; only the named program's items are offered |
+| Real app (`e2e_forced.ps1`), uninstaller file missing, program still listed | 9/9 demo parts removed, *Verified clean* |
+| Real app, program no longer listed | 9/9 demo parts removed with name, folder and publisher, *Verified clean*. Without the publisher, 6/9 |
+
+Not tested: programs installed for all users, which need administrator rights.
+
 ## Update 1.2: bug investigation (detection, uninstaller, WinGet, Game Bar link)
 
 | Suite | Result |

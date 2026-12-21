@@ -7,6 +7,7 @@
                 <MenuItem.Icon><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" FontSize="13"/></MenuItem.Icon>
             </MenuItem>
             <MenuItem x:Name="MiForced" Header="Forced MSI uninstall…" Click="ForcedMsi_Click"/>
+            <MenuItem Header="Forced uninstall…" Click="Forced_Click" ToolTip="For a program whose own uninstaller is missing or broken"/>
             <MenuItem x:Name="MiModify" Header="Change" Click="Modify_Click">
                 <MenuItem.Icon><TextBlock Style="{StaticResource Icon}" Text="&#xE70F;" FontSize="13"/></MenuItem.Icon>
             </MenuItem>
@@ -78,6 +79,9 @@
                     </Button>
                     <Button x:Name="RepairButton" AutomationProperties.Name="Repair" Style="{StaticResource ToolButton}" Click="Repair_Click" ToolTip="Repair the installation (Windows Installer programs)">
                         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="14" Margin="0,0,6,0"/><TextBlock Text="Repair"/></StackPanel>
+                    </Button>
+                    <Button x:Name="ForcedButton" AutomationProperties.Name="Forced uninstall" Style="{StaticResource ToolButton}" Click="Forced_Click" ToolTip="Remove a program whose own uninstaller is missing or broken, even if it isn't in the list">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7BA;" FontSize="14" Margin="0,0,6,0"/><TextBlock Text="Forced uninstall"/></StackPanel>
                     </Button>
                     <Border Width="1" Height="20" Background="{DynamicResource BorderBrush}" Margin="6,0"/>
                     <Button AutomationProperties.Name="Refresh" Style="{StaticResource ToolButton}" Click="Refresh_Click" ToolTip="Reload the list from the registry (F5)">

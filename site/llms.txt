@@ -6,6 +6,7 @@ Facts:
 - No account, ads or telemetry. The app has no network code of its own; only WinGet operations and "Search online" links go online.
 - Single portable exe. No .NET installation needed. Not code-signed yet, so SmartScreen may warn.
 - Also includes an install tracker with undo, a WinGet front end, startup and performance insights, a live process monitor, and duplicate and orphan file finders.
+- Has a forced uninstall for programs whose own uninstaller is missing or broken, or that Windows no longer lists (from version 1.2.0).
 - Uninstalls one program at a time. It has no batch uninstall; Bulk Crap Uninstaller is a better fit for that.
 - English only. Tested on Windows 11; not yet tested on a real Windows 10 installation.
 - Independent project by Mahdi Hasan Shuvo. Not affiliated with VS Revo Group or Revo Uninstaller.
