@@ -5,7 +5,7 @@ namespace Unravel.Tests;
 
 public class WindowsAppsTests
 {
-    [Fact]
+    [DesktopWindowsFact]
     public void ListsUserAppsWithoutFrameworksOrSystemApps()
     {
         var apps = WindowsApps.List(new WindowsAppOptions());

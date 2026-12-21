@@ -113,7 +113,8 @@ public class WinGetLiveTests
             .Select(p => p.KeyName).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var arp = list.Where(p => p.ArpKeyName is not null).ToList();
         Assert.NotEmpty(arp);
-        Assert.True(arp.Count(p => ourKeys.Contains(p.ArpKeyName!)) >= arp.Count * 0.9, "Most ARP entries should map to an uninstall key");
+        Assert.True(arp.Count(p => ourKeys.Contains(p.ArpKeyName!)) >= arp.Count * 0.9,
+            "Most ARP entries should map to an uninstall key. Unmatched: " + string.Join(" | ", arp.Where(p => !ourKeys.Contains(p.ArpKeyName!)).Select(p => p.Id)));
     }
 
     [Fact]
