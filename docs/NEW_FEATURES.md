@@ -40,7 +40,7 @@ system (build 26300, standard user rights); see *Evidence* under each feature.
 
 *Evidence:*
 - Unit tests (`InstallTrackerTests`, 7): a sandbox install, a real scheduled task created with `schtasks`, save/load, cleanup then undo, and the uninstaller integration.
-- Real-system snapshot: about 900k files and 470k registry keys in **about 55 s** when run as a test, and **32–37 s** in the app.
+- Real-system snapshot: about 900k files and 470k registry keys in **about 55 s** when run as a test, and **32–37 s** in the app. Since 1.1 the same snapshot takes about 11 s.
 - UI end-to-end: snapshot → demo installer → compare (15 added, 12 modified) → removed 9/9 demo parts → undo restored 9/9.
 - With the log present, a **Safe**-mode uninstall removed 9/9 parts; without a log it removes 6/9.
 

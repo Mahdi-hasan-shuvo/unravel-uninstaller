@@ -139,10 +139,13 @@ public class WindowsToolsTests
     }
 
     [Theory]
-    [InlineData("restore")] [InlineData("netinfo")] [InlineData("sysprops")] [InlineData("msinfo")] [InlineData("osk")]
+    [InlineData("netinfo")] [InlineData("sysprops")] [InlineData("msinfo")] [InlineData("osk")]
     [InlineData("defrag")] [InlineData("services")] [InlineData("shares")] [InlineData("features")] [InlineData("tasks")]
     [InlineData("chkdsk")] [InlineData("sfc")] [InlineData("security")] [InlineData("netstat")] [InlineData("netdiag")]
     public void CoreToolsAreAvailableOnThisWindows(string id) => Assert.True(WindowsTools.IsAvailable(WindowsTools.All.Single(t => t.Id == id)));
+
+    [DesktopWindowsFact]
+    public void SystemRestoreIsAvailableOnDesktopWindows() => Assert.True(WindowsTools.IsAvailable(WindowsTools.All.Single(t => t.Id == "restore")));
 }
 
 public class HunterResolverTests : IDisposable

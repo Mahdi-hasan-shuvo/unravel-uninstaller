@@ -5,16 +5,18 @@
 # Unravel: Free Windows Uninstaller & PC Cleanup Toolkit
 
 **Uninstall programs completely, clean up the leftovers safely, and see what your PC is really doing.**<br>
-A free, open-source uninstaller for Windows 10 and 11 with leftover scanning, install tracking, WinGet, a live system monitor and a duplicate file finder in one modern app.
+Unravel is a free, open-source uninstaller for Windows 10 and 11. It removes a program, finds the files and registry entries it left behind, and shows you each one before deleting it.
 
 [![Latest release](https://img.shields.io/github/v/release/Mahdi-hasan-shuvo/unravel-uninstaller?label=download&color=7c6cf2)](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 [![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)](#-system-requirements)
 [![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
-[![Tests](https://img.shields.io/badge/tests-277%20passing-22c55e)](docs/TEST_REPORT.md)
+[![CI](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/actions/workflows/ci.yml)
+[![Downloads](https://img.shields.io/github/downloads/Mahdi-hasan-shuvo/unravel-uninstaller/total?color=22c55e)](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases)
 [![GitHub stars](https://img.shields.io/github/stars/Mahdi-hasan-shuvo/unravel-uninstaller?style=social)](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/stargazers)
 
 [**Download**](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases/latest) ·
+[Website](https://mahdi-hasan-shuvo.github.io/unravel-uninstaller/) ·
 [Features](#-features) ·
 [Screenshots](#-screenshots) ·
 [How it works](#-how-it-works) ·
@@ -50,6 +52,11 @@ Unravel runs the uninstaller **and then finds what it missed**, tells you how su
 | Install, update and reinstall apps with WinGet | ❌ | ✅ |
 
 **No account, no ads, no telemetry.** Unravel has no network code of its own; only WinGet operations and the *Search online* buttons go online.
+
+### Is it the right uninstaller for you?
+
+- **Choose Unravel** to remove programs one at a time and see what gets deleted and why, in one app that also covers install tracking, WinGet and startup.
+- **Choose [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller)** to remove many programs at once. It is mature, open source and built for that. Unravel has no batch uninstall yet.
 
 ---
 
@@ -186,9 +193,12 @@ flowchart TB
 
 ## 🚀 Quick start
 
-1. **Download** [`Unravel-1.0.0-win-x64.exe`](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases/latest/download/Unravel-1.0.0-win-x64.exe) from [Releases](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases/latest). A zip of the same app is there too.
+1. **Download** the `.exe` from the [latest release](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/releases/latest). A zip of the same app is there too.
 2. **Double-click** it. No installer and no .NET install needed; it's a single self-contained file.
 3. Pick a program, press **Uninstall**, choose a scan mode and review the leftovers.
+
+> [!NOTE]
+> The exe isn't code-signed yet, so SmartScreen may warn. Compare the output of `Get-FileHash .\Unravel-*-win-x64.exe` with the SHA-256 on the release page, then choose **More info → Run anyway**.
 
 > [!TIP]
 > Unravel works with standard rights. Use **Restart as administrator** (the banner at the top) to remove leftovers that belong to all users, create restore points and manage services.
@@ -197,7 +207,7 @@ flowchart TB
 
 | | |
 |---|---|
-| OS | Windows 10 version 2004 (build 19041) or later, Windows 11 |
+| OS | Windows 11, or Windows 10 version 2004 (build 19041) or later. Tested on Windows 11; not yet tested on a real Windows 10 installation |
 | Architecture | x64 |
 | Runtime | Included in the release download; building from source needs the .NET 8 SDK |
 | Rights | Standard user; administrator for all-users cleanup, restore points and services |
@@ -301,7 +311,7 @@ git clone https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller.git
 cd unravel-uninstaller
 dotnet build Unravel.sln
 dotnet run --project src/Unravel.App                  # start the app
-dotnet test tests/Unravel.Tests                       # 277 automated tests
+dotnet test tests/Unravel.Tests                       # 278 automated tests
 dotnet publish src/Unravel.App -c Release -o publish  # framework-dependent build
 ```
 
@@ -340,13 +350,13 @@ unravel-uninstaller/
 | Windows integration | Registry, Win32 P/Invoke (`NtQuerySystemInformation`, PDH, `WinVerifyTrust`, `SHFileOperation`), WinRT `PackageManager`, WMI restore points, Task Scheduler COM, UI Automation |
 | Data | System.Text.Json settings, Microsoft.Data.Sqlite for browser databases, compressed binary snapshots |
 | Package management | `winget.exe`, with a language-independent output parser |
-| Testing | xUnit (277 tests) and end-to-end UI Automation scripts, including a real Windows Installer package |
+| Testing | xUnit (278 tests) and end-to-end UI Automation scripts, including a real Windows Installer package |
 
 ---
 
 ## ✅ Quality & testing
 
-- **277 automated tests, 0 failing.** They cover the inventory, leftover scanner, safety engine, tracker, WinGet parser, monitor, performance, cleaners, secure delete and more. Every registry test runs in a sandbox key and every file test in a temp folder.
+- **278 automated tests, 0 failing.** They cover the inventory, leftover scanner, safety engine, tracker, WinGet parser, monitor, performance, cleaners, secure delete and more. Every registry test runs in a sandbox key and every file test in a temp folder.
 - **End-to-end UI tests** drive the real app through Windows UI Automation. They cover full uninstalls in all three modes, the install tracker with undo, Hunter mode, WinGet install and uninstall, and live-monitor alerts.
 - **Checked against Windows.** The program list matches Windows' own *Programs and Features* (0 missing), and startup states match Task Manager.
 - **Zero compiler warnings** in Release builds.
@@ -381,7 +391,9 @@ Found a safety or security issue? Please report it privately; see [SECURITY.md](
 - [ ] Publish to WinGet, Scoop and Chocolatey
 - [ ] Translations (the interface is English-only today)
 - [ ] Built-in update check
-- [ ] Continuous integration with GitHub Actions
+- [x] Continuous integration and release builds with GitHub Actions
+- [ ] Batch uninstall
+- [ ] Forced uninstall for programs whose uninstaller is missing or broken
 - [ ] Tracker snapshots of the Windows folder (drivers that installers copy into `System32`)
 
 Have an idea? [Open a feature request](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/new?template=feature_request.yml).
@@ -462,7 +474,7 @@ For bugs and feature requests, please use [GitHub Issues](https://github.com/Mah
 
 ## 🤝 Contributing
 
-Contributions are welcome: bug reports, fixes, tests and features. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. Good first steps:
+Contributions are welcome: bug reports, fixes, tests and features. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md) to get started. Good first steps:
 
 - Try Unravel on your PC and [report anything odd](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/issues/new?template=bug_report.yml).
 - Pick an item from the [roadmap](#-roadmap).
@@ -470,7 +482,9 @@ Contributions are welcome: bug reports, fixes, tests and features. Read [CONTRIB
 
 ## 📚 Documentation
 
-- [1.2 bug fixes](docs/BUGFIXES-1.2.md): root causes, evidence and tests for every fix in this release.
+- [Troubleshooting](docs/TROUBLESHOOTING.md): SmartScreen, items that won't delete, WinGet errors, undoing a cleanup.
+- [Changelog](CHANGELOG.md): what changed in each version.
+- [1.2 bug fixes](docs/BUGFIXES-1.2.md): root causes, evidence and tests for every fix in 1.2.
 - [New features](docs/NEW_FEATURES.md): the safety engine, tracker, WinGet, performance, duplicates and monitor in depth.
 - [Feature parity matrix](docs/FEATURE_PARITY.md): every feature with its evidence.
 - [Test report](docs/TEST_REPORT.md): automated and end-to-end results, and known limits.
@@ -481,6 +495,8 @@ Contributions are welcome: bug reports, fixes, tests and features. Read [CONTRIB
 [MIT](LICENSE) © 2026 Mahdi Hasan Shuvo.
 
 *Revo Uninstaller is a trademark of VS Revo Group Ltd. Windows is a trademark of Microsoft Corporation. They are mentioned only to describe compatibility and purpose.*
+
+By the same author: [Dvexo Player](https://github.com/Mahdi-hasan-shuvo/dvexo-player), a light, offline media player for Windows.
 
 ---
 

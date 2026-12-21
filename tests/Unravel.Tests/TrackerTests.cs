@@ -221,7 +221,7 @@ public class InstallTrackerTests : IDisposable
         Assert.True(ownNode.IsChecked);
     }
 
-    [Fact]
+    [DesktopWindowsFact]
     public void RealSystemSnapshotIsFastEnoughAndConsistent()
     {
         var sw = Stopwatch.StartNew();

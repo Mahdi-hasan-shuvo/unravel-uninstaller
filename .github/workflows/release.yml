@@ -1,0 +1,70 @@
+# Builds the version in Unravel.App.csproj and saves it as a DRAFT release.
+# Nothing is public, and no tag exists, until a maintainer publishes the draft.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  draft-release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Read version
+        id: v
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content src/Unravel.App/Unravel.App.csproj)).Project.PropertyGroup.Version | Select-Object -First 1
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Unexpected version '$version'" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Test
+        run: dotnet test tests/Unravel.Tests -c Release
+
+      - name: Publish single-file exe
+        run: >
+          dotnet publish src/Unravel.App -c Release -r win-x64 --self-contained
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = "Unravel-${{ steps.v.outputs.version }}-win-x64"
+          New-Item -ItemType Directory dist | Out-Null
+          Compress-Archive publish/Unravel.exe, LICENSE "dist/$name.zip"
+          Move-Item publish/Unravel.exe "dist/$name.exe"
+          Get-ChildItem dist | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Tee-Object -Variable sums
+          $sums | Set-Content dist/SHA256SUMS.txt
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/*.exe
+            dist/*.zip
+
+      - name: Create draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "${{ steps.v.outputs.version }}"
+          # Release notes are this version's section of the changelog.
+          $log = Get-Content CHANGELOG.md -Raw -Encoding utf8
+          $m = [regex]::Match($log, "(?ms)^## \[$([regex]::Escape($v))\][^\n]*\n(.*?)(?=^## \[|^\[|\z)")
+          if (-not $m.Success) { throw "CHANGELOG.md has no section for $v" }
+          $m.Groups[1].Value.Trim() | Set-Content notes.md -Encoding utf8
+          gh release create "v$v" (Get-ChildItem dist | ForEach-Object FullName) --draft --target ${{ github.sha }} --title "Unravel $v" --notes-file notes.md

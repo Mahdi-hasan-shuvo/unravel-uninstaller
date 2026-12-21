@@ -10,7 +10,7 @@ elevated, on the same desktop.
 | Suite | Result |
 |---|---|
 | Release build | **0 warnings, 0 errors** |
-| Automated tests | **277 passed, 0 failed**, 6 skipped (four opt-in diagnostics with `UNRAVEL_DIAG=1`, the diagnostic dump, the opt-in live WinGet test) |
+| Automated tests | **278 passed, 0 failed**, 6 skipped (277 on 10 November; one added on 21 December for shortened WinGet IDs) (four opt-in diagnostics with `UNRAVEL_DIAG=1`, the diagnostic dump, the opt-in live WinGet test) |
 | Real Windows Installer package (`e2e_msi.ps1`, `MsiDemo.wxs`) | The registered `MsiExec /I{code}` exits 0 and leaves the product installed. Unravel lists the per-user product, its wizard runs `MsiExec /X{code}`: **No** is reported as "cancelled, still registered as installed"; **Yes** removes the product and its file ("reported success, no longer registered") |
 | Scheduled-task leftover (demo program + a real task) | Found in the Moderate scan, exported to XML before deletion, deleted, verification 9/9 removed |
 | WinGet list on this PC | 225 of 225 rows parsed (215 before; the 10 missing ones had spaces in their IDs) |
