@@ -172,8 +172,7 @@ public partial class PackagesPage : UserControl, IPage
         if (!Ui.Confirm("Uninstall", $"Uninstall \"{p.Name}\" with WinGet? Unravel then scans for leftovers.", "Uninstall")) return;
         // Map the package to an installed program (by uninstall key or name) so the leftover scan knows where it lived.
         var programs = await Task.Run(() => new ProgramInventory().Load(new InventoryOptions { IncludeSystemComponents = true }));
-        var program = programs.FirstOrDefault(x => p.ArpKeyName is not null && x.KeyName.Equals(p.ArpKeyName, StringComparison.OrdinalIgnoreCase))
-                      ?? programs.FirstOrDefault(x => x.DisplayName.Equals(p.Name, StringComparison.OrdinalIgnoreCase));
+        var program = p.FindProgram(programs);
         var others = programs.Where(x => x != program).Select(x => (x.DisplayName, x.ResolvedInstallFolder ?? "")).ToList();
         var wizard = new UninstallWizard(UninstallJob.ForWinGet(p, program, others)) { Owner = Window.GetWindow(this) };
         wizard.ShowDialog();

@@ -311,7 +311,7 @@ git clone https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller.git
 cd unravel-uninstaller
 dotnet build Unravel.sln
 dotnet run --project src/Unravel.App                  # start the app
-dotnet test tests/Unravel.Tests                       # 277 automated tests
+dotnet test tests/Unravel.Tests                       # 278 automated tests
 dotnet publish src/Unravel.App -c Release -o publish  # framework-dependent build
 ```
 
@@ -350,13 +350,13 @@ unravel-uninstaller/
 | Windows integration | Registry, Win32 P/Invoke (`NtQuerySystemInformation`, PDH, `WinVerifyTrust`, `SHFileOperation`), WinRT `PackageManager`, WMI restore points, Task Scheduler COM, UI Automation |
 | Data | System.Text.Json settings, Microsoft.Data.Sqlite for browser databases, compressed binary snapshots |
 | Package management | `winget.exe`, with a language-independent output parser |
-| Testing | xUnit (277 tests) and end-to-end UI Automation scripts, including a real Windows Installer package |
+| Testing | xUnit (278 tests) and end-to-end UI Automation scripts, including a real Windows Installer package |
 
 ---
 
 ## ✅ Quality & testing
 
-- **277 automated tests, 0 failing.** They cover the inventory, leftover scanner, safety engine, tracker, WinGet parser, monitor, performance, cleaners, secure delete and more. Every registry test runs in a sandbox key and every file test in a temp folder.
+- **278 automated tests, 0 failing.** They cover the inventory, leftover scanner, safety engine, tracker, WinGet parser, monitor, performance, cleaners, secure delete and more. Every registry test runs in a sandbox key and every file test in a temp folder.
 - **End-to-end UI tests** drive the real app through Windows UI Automation. They cover full uninstalls in all three modes, the install tracker with undo, Hunter mode, WinGet install and uninstall, and live-monitor alerts.
 - **Checked against Windows.** The program list matches Windows' own *Programs and Features* (0 missing), and startup states match Task Manager.
 - **Zero compiler warnings** in Release builds.

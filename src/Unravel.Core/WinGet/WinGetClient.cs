@@ -14,6 +14,20 @@ public sealed record WinGetPackage(string Name, string Id, string Version, strin
     public string? ArpKeyName => Id.StartsWith(@"ARP\", StringComparison.OrdinalIgnoreCase) ? Id.Split('\\').Last() : null;
     /// <summary>Older WinGet versions cut long IDs at the 120 columns they assume when output is redirected.</summary>
     public bool IsIdTruncated => Id.EndsWith(WinGetParser.Ellipsis);
+
+    /// <summary>The installed program this package stands for: by uninstall key, otherwise by name. A shortened key counts only when a single program fits it.</summary>
+    public Programs.InstalledProgram? FindProgram(IReadOnlyCollection<Programs.InstalledProgram> programs)
+    {
+        Programs.InstalledProgram? byKey = null;
+        if (ArpKeyName is { } key)
+        {
+            if (!IsIdTruncated) byKey = programs.FirstOrDefault(x => x.KeyName.Equals(key, StringComparison.OrdinalIgnoreCase));
+            else if (key.TrimEnd(WinGetParser.Ellipsis) is { Length: > 0 } prefix &&
+                     programs.Where(x => x.KeyName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).Take(2).ToList() is [var only])
+                byKey = only;
+        }
+        return byKey ?? programs.FirstOrDefault(x => x.DisplayName.Equals(Name, StringComparison.OrdinalIgnoreCase));
+    }
 }
 
 public sealed record WinGetResult(int ExitCode, string Output, string Message)

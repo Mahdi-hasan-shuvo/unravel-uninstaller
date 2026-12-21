@@ -33,6 +33,22 @@ public class WinGetParserTests
         "2 upgrades available.\r\n";
 
     [Fact]
+    public void ShortenedIdsFindTheirProgramOnlyWhenOneFits()
+    {
+        static Unravel.Core.Programs.InstalledProgram P(string name, string key) =>
+            new() { DisplayName = name, RegistryKey = Unravel.Core.Util.RegPath.Parse(@"HKCU\Software\" + key) };
+        var one = P("Tool One", "{4EF8D620-3C15-4073-BE91-000000000001}");
+        var two = P("Tool Two", "{4EF8D620-3C15-4073-BE92-000000000002}");
+        Unravel.Core.Programs.InstalledProgram[] programs = [one, two];
+        static WinGetPackage W(string name, string key) => new(name, @"ARP\Machine\X64\" + key, "1.0", null, null);
+
+        Assert.Same(two, W("Tool T…", "{4EF8D620-3C15-4073-BE92…").FindProgram(programs));
+        Assert.Null(W("Tool…", "{4EF8D620-3C15-4073-BE9…").FindProgram(programs));      // both fit: never guess
+        Assert.Same(one, W("Tool One", "{4EF8D620-3C15-4073-BE9…").FindProgram(programs));   // the name decides
+        Assert.Same(one, W("Tool Two", one.KeyName).FindProgram(programs));                    // a full key beats the name
+    }
+
+    [Fact]
     public void ParsesListTablesAndIgnoresSpinnersAndFooters()
     {
         var p = WinGetParser.ParsePackages(ListOutput, WinGetParser.Command.List);
@@ -113,8 +129,12 @@ public class WinGetLiveTests
             .Select(p => p.KeyName).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var arp = list.Where(p => p.ArpKeyName is not null).ToList();
         Assert.NotEmpty(arp);
-        Assert.True(arp.Count(p => ourKeys.Contains(p.ArpKeyName!)) >= arp.Count * 0.9,
-            "Most ARP entries should map to an uninstall key. Unmatched: " + string.Join(" | ", arp.Where(p => !ourKeys.Contains(p.ArpKeyName!)).Select(p => p.Id)));
+        // Older WinGet versions shorten long IDs (GitHub's runners have one), so those are compared by their start.
+        bool Known(WinGetPackage p) => p.IsIdTruncated
+            ? ourKeys.Any(k => k.StartsWith(p.ArpKeyName!.TrimEnd(WinGetParser.Ellipsis), StringComparison.OrdinalIgnoreCase))
+            : ourKeys.Contains(p.ArpKeyName!);
+        var unknown = arp.Where(p => !Known(p)).Select(p => p.Id).ToList();
+        Assert.True(unknown.Count <= arp.Count * 0.1, "Most ARP entries should map to an uninstall key. Unmatched: " + string.Join(" | ", unknown));
     }
 
     [Fact]

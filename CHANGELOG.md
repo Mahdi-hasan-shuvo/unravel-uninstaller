@@ -18,7 +18,7 @@ It also includes everything listed under 1.1.0, which had no download of its own
 - Failed and cancelled uninstalls are reported as such instead of "finished".
 - Nothing is pre-selected for deletion while Windows still lists the program as installed.
 - Leftover scans no longer claim files, services or shortcuts that belong to another installed program.
-- WinGet: packages with spaces in their IDs are no longer dropped, Chinese, Japanese and Korean names no longer shift the columns, error messages follow Microsoft's table, and one failing source no longer empties the list.
+- WinGet: packages with spaces in their IDs are no longer dropped, Chinese, Japanese and Korean names no longer shift the columns, error messages follow Microsoft's table, one failing source no longer empties the list, and IDs that older WinGet versions shorten still find their program.
 - Windows apps that can't be removed are recognised and protected.
 
 Root causes and tests: [docs/BUGFIXES-1.2.md](https://github.com/Mahdi-hasan-shuvo/unravel-uninstaller/blob/main/docs/BUGFIXES-1.2.md).
