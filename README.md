@@ -505,27 +505,6 @@ Contributions are welcome: bug reports, fixes, tests and features. Read [CONTRIB
 
 
 
-## Contact and custom projects
-
-<div align="center">
-
-**Need a Windows app, a system tool or an automation?**<br>
-I take on paid and custom projects. Tell me what you need.
-
-[![Email](https://img.shields.io/badge/Email-shuvobbhh%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shuvobbhh@gmail.com)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-%2B880_1616--397082-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/8801616397082)
-[![Telegram](https://img.shields.io/badge/Telegram-%2B880_1616--397082-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+8801616397082)
-
-</div>
-
-| | |
-|---|---|
-| 📧 **Email** | [shuvobbhh@gmail.com](mailto:shuvobbhh@gmail.com) |
-| 💬 **WhatsApp / Telegram** | [+880 1616-397082](https://wa.me/8801616397082) |
-| 💼 **Work** | Windows desktop apps, system tools, automation, or a custom version of TraceLite that keeps its [privacy rules](CONTRIBUTING.md#rules-that-never-change) |
-
-For bugs and ideas about TraceLite, please open an [issue](https://github.com/Mahdi-hasan-shuvo/tracelite-activity-history/issues), so that others can follow along.
-
 ## 📄 License
 
 [MIT](LICENSE) © 2026 Mahdi Hasan Shuvo.
