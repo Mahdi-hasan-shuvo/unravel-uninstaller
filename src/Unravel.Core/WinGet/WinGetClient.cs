@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
 using Unravel.Core.Logging;
-
 namespace Unravel.Core.WinGet;
 
 public sealed record WinGetPackage(string Name, string Id, string Version, string? Available, string? Source)
