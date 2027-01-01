@@ -1,7 +1,6 @@
 using Microsoft.Win32;
 
 namespace Unravel.Tests;
-
 /// <summary>
 /// For tests that inspect the real PC and need what desktop Windows has (System Restore, inbox apps, an ordinary number of files).
 /// They are skipped on Windows Server, which GitHub's hosted runners use.
