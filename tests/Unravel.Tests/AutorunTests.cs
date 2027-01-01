@@ -1,7 +1,6 @@
 using Microsoft.Win32;
 using Unravel.Core.Autorun;
 using Unravel.Core.Util;
-
 namespace Unravel.Tests;
 
 public class AutorunTests : IDisposable
